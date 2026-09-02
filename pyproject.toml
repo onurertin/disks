@@ -47,7 +47,6 @@ windows = [
 
 [project.scripts]
 diskly = "diskly.cli:main"
-diks = "diskly.cli:main"
 
 [project.urls]
 "Homepage" = "https://github.com/onurertin/diskly"
