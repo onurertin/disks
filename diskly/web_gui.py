@@ -35,7 +35,7 @@ def get_web_dashboard_html() -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIKS - Canlı Disk & Depolama Monitörü</title>
+    <title>DISKLY - Canlı Disk & Depolama Monitörü</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%230ea5e9'/><text x='50%' y='60%' font-size='50' font-weight='bold' fill='white' text-anchor='middle'>D</text></svg>">
     <style>
         :root {
@@ -467,7 +467,7 @@ def get_web_dashboard_html() -> str:
             <div class="logo-wrap">
                 <div class="logo-icon">D</div>
                 <div>
-                    <h1 class="navbar-title">DIKS Canlı Depolama Monitörü</h1>
+                    <h1 class="navbar-title">DISKLY Canlı Depolama Monitörü</h1>
                     <div class="navbar-sub" id="lastUpdated">Veriler yükleniyor...</div>
                 </div>
             </div>
@@ -517,7 +517,7 @@ def get_web_dashboard_html() -> str:
         </section>
 
         <footer class="footer">
-            <strong>DIKS v2.0</strong> — Modern, Çapraz Platform Disk ve Depolama Monitörü
+            <strong>DISKLY v2.0</strong> — Modern, Çapraz Platform Disk ve Depolama Monitörü
         </footer>
     </div>
 
@@ -744,7 +744,7 @@ def start_web_gui(include_all: bool = False, port: Optional[int] = None, open_br
 
     print("")
     print("  ┌────────────────────────────────────────────────────────────────────────┐")
-    print(f"  │  DIKS Canlı Web GUI Dashboard Başlatıldı!                               │")
+    print(f"  │  DISKLY Canlı Web GUI Dashboard Başlatıldı!                             │")
     print(f"  │  Adres: \033[1m\033[96m{url:<55}\033[0m  │")
     print("  │  Kapatmak için terminalde Ctrl+C tuşlayın.                             │")
     print("  └────────────────────────────────────────────────────────────────────────┘")
@@ -757,6 +757,6 @@ def start_web_gui(include_all: bool = False, port: Optional[int] = None, open_br
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\nDIKS Web GUI sunucusu kapatıldı.")
+        print("\nDISKLY Web GUI sunucusu kapatıldı.")
     finally:
         httpd.server_close()

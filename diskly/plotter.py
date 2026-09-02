@@ -1,5 +1,5 @@
 """
-Modern Graphical Visualizers for diks.
+Modern Graphical Visualizers for diskly.
 Supports interactive Web GUI dashboard, Matplotlib donut charts, and native Tkinter fallback.
 """
 
@@ -30,7 +30,7 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
     plt.style.use("dark_background")
     fig, axs = plt.subplots(rows, cols, figsize=(5.5 * cols, 5.5 * rows), facecolor="#0f172a")
     if hasattr(fig.canvas, "manager") and fig.canvas.manager:
-        fig.canvas.manager.set_window_title("diks - Disk Depolama Analizi")
+        fig.canvas.manager.set_window_title("diskly - Disk Depolama Analizi")
 
     if count == 1:
         axs = [axs]
@@ -38,7 +38,7 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
         axs = axs.flatten() if hasattr(axs, "flatten") else [axs]
 
     fig.suptitle(
-        "DIKS - Depolama ve Disk Görselleştirici",
+        "DISKLY - Depolama ve Disk Görselleştirici",
         fontsize=16,
         fontweight="bold",
         color="#38bdf8",
@@ -136,7 +136,7 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
         return
 
     root = tk.Tk()
-    root.title("diks v2.0 - Disk ve Depolama Analizörü")
+    root.title("diskly v2.0 - Disk ve Depolama Analizörü")
     root.geometry("860x620")
     root.minsize(700, 500)
     root.configure(bg="#0f172a")
@@ -146,7 +146,7 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
 
     title_label = tk.Label(
         header_frame,
-        text="DIKS Depolama Monitörü",
+        text="DISKLY Depolama Monitörü",
         font=("Helvetica", 18, "bold"),
         fg="#38bdf8",
         bg="#1e293b"

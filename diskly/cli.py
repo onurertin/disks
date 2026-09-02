@@ -1,5 +1,5 @@
 """
-Command-Line Interface for diks.
+Command-Line Interface for diskly.
 """
 
 from __future__ import annotations
@@ -17,24 +17,24 @@ from .web_gui import start_web_gui
 
 def parse_args(args=None):
     parser = argparse.ArgumentParser(
-        prog="diks",
-        description="diks - Modern, Cross-Platform Disk Monitoring, Visualization & Analysis Tool.",
+        prog="diskly",
+        description="diskly - Modern, Cross-Platform Disk Monitoring, Visualization & Analysis Tool.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Kullanım Örnekleri:
-  diks                      # Zengin terminal tablosunu gösterir
-  diks --watch              # Canlı terminal izleme modunu başlatır
-  diks --gui                # Modern canlı web & grafik dashboardunu başlatır
-  diks --html rapor.html    # İnteraktif HTML analiz raporu üretir
-  diks --json               # JSON formatında çıktı verir
-  diks --all                # Sistem/Sanal tüm bölüntüleri listeler
+  diskly                      # Zengin terminal tablosunu gösterir
+  diskly --watch              # Canlı terminal izleme modunu başlatır
+  diskly --gui                # Modern canlı web & grafik dashboardunu başlatır
+  diskly --html rapor.html    # İnteraktif HTML analiz raporu üretir
+  diskly --json               # JSON formatında çıktı verir
+  diskly --all                # Sistem/Sanal tüm bölüntüleri listeler
         """
     )
 
     parser.add_argument(
         "-v", "--version",
         action="version",
-        version="diks 2.0.0"
+        version="diskly 2.0.0"
     )
     parser.add_argument(
         "-t", "--cli",
@@ -79,7 +79,7 @@ Kullanım Örnekleri:
         dest="export_html",
         type=str,
         nargs="?",
-        const="diks_report.html",
+        const="diskly_report.html",
         help="İnteraktif HTML analiz raporunu belirtilen dosyaya kaydeder."
     )
     parser.add_argument(

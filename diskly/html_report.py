@@ -120,7 +120,7 @@ def generate_html_report(disks: List[DiskInfo], output_path: str) -> str:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIKS - Depolama & Disk Analiz Raporu</title>
+    <title>DISKLY - Depolama & Disk Analiz Raporu</title>
     <style>
         :root {{
             --bg-main: #0b0f19;
@@ -458,7 +458,7 @@ def generate_html_report(disks: List[DiskInfo], output_path: str) -> str:
             <div class="logo-wrap">
                 <div class="logo-icon">D</div>
                 <div>
-                    <h1 class="header-title">DIKS Depolama Monitörü</h1>
+                    <h1 class="header-title">DISKLY Depolama Monitörü</h1>
                     <div class="header-meta">Rapor Tarihi: {now_str}</div>
                 </div>
             </div>
@@ -498,7 +498,7 @@ def generate_html_report(disks: List[DiskInfo], output_path: str) -> str:
         </section>
 
         <footer class="footer">
-            Generated with <strong>DIKS v2.0</strong> — Modern Cross-Platform Disk Inspector
+            Generated with <strong>DISKLY v2.0</strong> — Modern Cross-Platform Disk Inspector
         </footer>
     </div>
 </body>

@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "diks"
+name = "diskly"
 version = "2.0.0"
 authors = [
   { name = "Onur Ertin", email = "onurertin@gmail.com" },
@@ -46,8 +46,9 @@ windows = [
 ]
 
 [project.scripts]
-diks = "diks.cli:main"
+diskly = "diskly.cli:main"
+diks = "diskly.cli:main"
 
 [project.urls]
-"Homepage" = "https://github.com/onurertin/diks"
-"Bug Tracker" = "https://github.com/onurertin/diks/issues"
+"Homepage" = "https://github.com/onurertin/diskly"
+"Bug Tracker" = "https://github.com/onurertin/diskly/issues"

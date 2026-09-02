@@ -1,5 +1,5 @@
 """
-Unit tests for the diks package.
+Unit tests for the diskly package.
 """
 
 import json
@@ -7,11 +7,11 @@ import os
 import tempfile
 import unittest
 
-from diks.collector import DiskInfo, DiskCollector, format_bytes, get_disks
-from diks.terminal import render_terminal, make_bar
-from diks.html_report import generate_html_report
-from diks.cli import parse_args
-from diks.web_gui import find_free_port, get_web_dashboard_html
+from diskly.collector import DiskInfo, DiskCollector, format_bytes, get_disks
+from diskly.terminal import render_terminal, make_bar
+from diskly.html_report import generate_html_report
+from diskly.cli import parse_args
+from diskly.web_gui import find_free_port, get_web_dashboard_html
 
 
 class TestDiskCollector(unittest.TestCase):
@@ -86,7 +86,7 @@ class TestTerminalRendering(unittest.TestCase):
             )
         ]
         out = render_terminal(sample_disks)
-        self.assertIn("DIKS v2.0", out)
+        self.assertIn("DISKLY v2.0", out)
         self.assertIn("GENEL DEPOLAMA ÖZETİ", out)
         self.assertIn("Samsung 980 PRO", out)
         self.assertIn("NTFS", out)
@@ -115,7 +115,7 @@ class TestHTMLReport(unittest.TestCase):
             self.assertTrue(os.path.exists(tmp_path))
             with open(tmp_path, "r", encoding="utf-8") as f:
                 content = f.read()
-            self.assertIn("DIKS Depolama Monitörü", content)
+            self.assertIn("DISKLY Depolama Monitörü", content)
             self.assertIn("Kingston NV2", content)
             self.assertIn("30.0%", content)
         finally:
@@ -131,7 +131,7 @@ class TestWebGUI(unittest.TestCase):
 
     def test_get_web_dashboard_html(self):
         html_content = get_web_dashboard_html()
-        self.assertIn("DIKS Canlı Depolama Monitörü", html_content)
+        self.assertIn("DISKLY Canlı Depolama Monitörü", html_content)
         self.assertIn("/api/disks", html_content)
 
 

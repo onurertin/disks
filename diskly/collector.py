@@ -1,5 +1,5 @@
 """
-Cross-platform Disk and I/O Information Collector for diks.
+Cross-platform Disk and I/O Information Collector for diskly.
 Supports macOS, Windows, and Linux with standard library fallbacks and optional psutil/WMI enrichment.
 """
 

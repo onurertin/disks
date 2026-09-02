@@ -97,7 +97,7 @@ def render_terminal(disks: List[DiskInfo], show_io: bool = False) -> str:
     lines = []
     lines.append("")
     lines.append(f"{Color.BOLD}{Color.BRIGHT_CYAN}  ┌────────────────────────────────────────────────────────────────────────┐{Color.RESET}")
-    lines.append(f"{Color.BOLD}{Color.BRIGHT_CYAN}  │  {Color.BRIGHT_WHITE}DIKS v2.0{Color.BRIGHT_CYAN} - Modern Disk Monitörü & Depolama Analizörü             │{Color.RESET}")
+    lines.append(f"{Color.BOLD}{Color.BRIGHT_CYAN}  │  {Color.BRIGHT_WHITE}DISKLY v2.0{Color.BRIGHT_CYAN} - Modern Disk Monitörü & Depolama Analizörü           │{Color.RESET}")
     lines.append(f"{Color.BOLD}{Color.BRIGHT_CYAN}  │  {Color.DIM}Sistem: {os_info:<35} Zaman: {now_str:<18}{Color.BRIGHT_CYAN}│{Color.RESET}")
     lines.append(f"{Color.BOLD}{Color.BRIGHT_CYAN}  └────────────────────────────────────────────────────────────────────────┘{Color.RESET}")
     lines.append("")

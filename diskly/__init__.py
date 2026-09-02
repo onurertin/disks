@@ -1,5 +1,5 @@
 """
-diks - Modern, Cross-Platform Disk Monitoring, Visualization & Analysis Tool.
+diskly - Modern, Cross-Platform Disk Monitoring, Visualization & Analysis Tool.
 """
 
 __version__ = "2.0.0"

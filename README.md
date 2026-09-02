@@ -1,21 +1,21 @@
-# DIKS 🚀
+# DISKLY 🚀
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/onurertin/diks)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)](https://github.com/onurertin/diskly)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Standard%20Lib)-brightgreen.svg)](requirements.txt)
 
-> **DIKS**, işletim sisteminizdeki tüm depolama birimlerini (SSD, NVMe, HDD, USB) donanım modelleri, dosya sistemleri, doluluk oranları ve I/O hızlarıyla birlikte tespit eden, modern ve şık arayüzlerle görselleştiren çapraz platform bir disk analiz aracıdır.
+> **DISKLY**, işletim sisteminizdeki tüm depolama birimlerini (SSD, NVMe, HDD, USB) donanım modelleri, dosya sistemleri, doluluk oranları ve I/O hızlarıyla birlikte tespit eden, modern ve şık arayüzlerle görselleştiren çapraz platform bir disk analiz aracıdır.
 
 ---
 
 ## ✨ Özellikler (Features)
 
 - 🌐 **Tam Çapraz Platform (Cross-Platform):** macOS, Windows ve Linux üzerinde yerel araçlarla (`statvfs`, `diskutil`, `system_profiler`, Win32 API, `lsblk`) %100 uyumlu çalışır.
-- ⚡ **Sıfır Zorunlu Bağımlılık (Zero Required Dependencies):** Yalnızca Python Standart Kütüphanesi ile dahi zengin ANSI renkli CLI, tablolar ve Tkinter arayüzü sunar.
-- 📊 **Modern Koyu Tema Görselleştirme:** Matplotlib donut (halka) grafikleri veya yerel koyu temalı GUI kartları.
+- ⚡ **Sıfır Zorunlu Bağımlılık (Zero Required Dependencies):** Yalnızca Python Standart Kütüphanesi ile dahi zengin ANSI renkli CLI, tablolar ve canlı Web GUI sunar.
+- 📊 **Modern Canlı Web GUI Dashboard:** Gerçek zamanlı olarak güncellenen animasyonlu SVG halka (donut) grafikler, arama çubuğu ve donanım kartları (`--gui`).
 - ⏱️ **Canlı Terminal İzleme (`--watch`):** Disk kullanımını ve okuma/yazma I/O hızlarını gerçek zamanlı olarak terminalde izleme.
-- 📄 **İnteraktif HTML Raporlama (`--export`):** Tek dosyalık, tarayıcıda çalışan, SVG animasyonlu halka grafiklere ve responsive kartlara sahip modern web raporu üretimi.
+- 📄 **İnteraktif HTML Raporlama (`--export`):** Tek dosyalık, tarayıcıda çalışan, animasyonlu halka grafiklere ve responsive kartlara sahip modern web raporu üretimi.
 - 🤖 **Otomasyon Dostu (`--json`):** CI/CD veya harici scriptler için yapılandırılmış JSON çıktısı.
 - 🛡️ **Sağlık & Doluluk Uyarıları:** %75 üzeri (Uyarı) ve %90 üzeri (Kritik) doluluk durumları için otomatik renkli rozetler.
 
@@ -25,7 +25,7 @@
 
 ```text
   ┌────────────────────────────────────────────────────────────────────────┐
-  │  DIKS v2.0 - Modern Disk Monitörü & Depolama Analizörü                 │
+  │  DISKLY v2.0 - Modern Disk Monitörü & Depolama Analizörü               │
   │  Sistem: Cross-Platform (macOS / Linux / Windows)   Zaman: 2026-09-02  │
   └────────────────────────────────────────────────────────────────────────┘
 
@@ -52,9 +52,9 @@
 ### 1. Doğrudan Çalıştırma
 Herhangi bir paket yüklemeden doğrudan çalıştırabilirsiniz:
 ```bash
-git clone https://github.com/onurertin/diks.git
-cd diks
-python3 diks.py
+git clone https://github.com/onurertin/diskly.git
+cd diskly
+python3 diskly.py
 ```
 
 ### 2. Gelişmiş Özellikler İçin (Opsiyonel)
@@ -66,7 +66,7 @@ pip install -r requirements.txt
 ### 3. Paket Olarak Kurulum
 ```bash
 pip install -e .
-diks --help
+diskly --help
 ```
 
 ---
@@ -75,13 +75,13 @@ diks --help
 
 | Komut | Açıklama |
 |---|---|
-| `python3 diks.py` | Terminalde şık renkli tablo ve özet gösterir |
-| `python3 diks.py -w` / `--watch` | Canlı terminal izleme ve I/O hız monitörünü başlatır |
-| `python3 diks.py -g` / `--gui` | Modern koyu temalı görsel pencereyi açar |
-| `python3 diks.py -p` / `--plot` | Matplotlib donut grafik görselleştirmesini çalıştırır |
-| `python3 diks.py -o rapor.html` | İnteraktif HTML analiz raporu üretir |
-| `python3 diks.py -j` / `--json` | Disk bilgilerini JSON formatında stdout'a aktarır |
-| `python3 diks.py -a` / `--all` | Sanal ve sistem dosya sistemlerini de dahil eder |
+| `python3 diskly.py` | Terminalde şık renkli tablo ve özet gösterir |
+| `python3 diskly.py -w` / `--watch` | Canlı terminal izleme ve I/O hız monitörünü başlatır |
+| `python3 diskly.py -g` / `--gui` | Modern canlı web & grafik dashboardunu tarayıcıda açar |
+| `python3 diskly.py -p` / `--plot` | Matplotlib donut grafik görselleştirmesini çalıştırır |
+| `python3 diskly.py -o rapor.html` | İnteraktif HTML analiz raporu üretir |
+| `python3 diskly.py -j` / `--json` | Disk bilgilerini JSON formatında stdout'a aktarır |
+| `python3 diskly.py -a` / `--all` | Sanal ve sistem dosya sistemlerini de dahil eder |
 
 ---
 
