@@ -1,21 +1,22 @@
 """
 Modern Graphical Visualizers for diks.
-Supports native Tkinter dark UI dashboard (zero external dependencies) and Matplotlib donut charts.
+Supports interactive Web GUI dashboard, Matplotlib donut charts, and native Tkinter fallback.
 """
 
 from __future__ import annotations
 
 import math
+import subprocess
 import sys
 from typing import List, Optional
 from .collector import DiskInfo, format_bytes
+from .web_gui import start_web_gui
 
 
 def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> bool:
     """Render a modern dark-mode donut chart dashboard using Matplotlib."""
     try:
         import matplotlib.pyplot as plt
-        import matplotlib.patches as patches
     except ImportError:
         return False
 
@@ -26,10 +27,10 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
     cols = min(3, max(1, count))
     rows = math.ceil(count / cols)
 
-    # Setup dark theme styling
     plt.style.use("dark_background")
     fig, axs = plt.subplots(rows, cols, figsize=(5.5 * cols, 5.5 * rows), facecolor="#0f172a")
-    fig.canvas.manager.set_window_title("diks - Disk Depolama Analizi") if hasattr(fig.canvas, "manager") and fig.canvas.manager else None
+    if hasattr(fig.canvas, "manager") and fig.canvas.manager:
+        fig.canvas.manager.set_window_title("diks - Disk Depolama Analizi")
 
     if count == 1:
         axs = [axs]
@@ -53,14 +54,13 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
         if used + free <= 0:
             used, free = 0.01, 0.99
 
-        # Color based on health
         if disk.percent >= 90:
-            used_color = "#ef4444"  # Red
+            used_color = "#ef4444"
         elif disk.percent >= 75:
-            used_color = "#f59e0b"  # Amber
+            used_color = "#f59e0b"
         else:
-            used_color = "#0ea5e9"  # Cyan/Blue
-        free_color = "#10b981"      # Emerald green
+            used_color = "#0ea5e9"
+        free_color = "#10b981"
 
         wedges, _ = ax.pie(
             [used, free],
@@ -70,17 +70,14 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
             wedgeprops=dict(width=0.35, edgecolor="#0f172a", linewidth=2.5)
         )
 
-        # Center Text: Percentage & Available
         center_text = f"{disk.percent:.1f}%\n"
         center_subtext = f"{disk.free_formatted}\nboş"
         ax.text(0, 0.08, center_text, ha="center", va="center", fontsize=15, fontweight="bold", color="#f8fafc")
         ax.text(0, -0.15, center_subtext, ha="center", va="center", fontsize=10, color="#94a3b8")
 
-        # Subplot Title & Details
         title = f"{disk.device} ({disk.mountpoint})\n{disk.model[:22]}"
         ax.set_title(title, fontsize=11, fontweight="bold", color="#e2e8f0", pad=12)
 
-        # Bottom Legend
         legend_labels = [
             f"Dolu: {disk.used_formatted}",
             f"Boş: {disk.free_formatted}"
@@ -96,7 +93,6 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
         )
         ax.axis("equal")
 
-    # Hide unused axes
     for j in range(count, len(axs)):
         axs[j].axis("off")
 
@@ -112,13 +108,31 @@ def plot_matplotlib(disks: List[DiskInfo], save_path: Optional[str] = None) -> b
     return True
 
 
+def is_tkinter_working() -> bool:
+    """Test if Tkinter can be initialized without crashing the process."""
+    try:
+        res = subprocess.run(
+            [sys.executable, "-c", "import tkinter; tk = tkinter.Tk(); tk.destroy()"],
+            capture_output=True,
+            text=True,
+            timeout=1.5
+        )
+        return res.returncode == 0 and "macOS 26" not in res.stderr and "macOS 26" not in res.stdout
+    except Exception:
+        return False
+
+
 def show_native_gui(disks: List[DiskInfo]) -> None:
-    """Display a modern Tkinter dark UI dashboard without external dependencies."""
+    """Display Tkinter dark UI dashboard if supported, otherwise fallback to Web GUI."""
+    if not is_tkinter_working():
+        # Seamlessly fallback to modern Web GUI
+        start_web_gui()
+        return
+
     try:
         import tkinter as tk
-        from tkinter import ttk
     except ImportError:
-        print("Tkinter bulunamadı.")
+        start_web_gui()
         return
 
     root = tk.Tk()
@@ -127,7 +141,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
     root.minsize(700, 500)
     root.configure(bg="#0f172a")
 
-    # Header
     header_frame = tk.Frame(root, bg="#1e293b", padx=20, pady=15)
     header_frame.pack(fill=tk.X, side=tk.TOP)
 
@@ -154,7 +167,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
     )
     subtitle_label.pack(anchor="w", pady=(4, 0))
 
-    # Main Scrollable Area or Canvas
     main_frame = tk.Frame(root, bg="#0f172a", padx=20, pady=15)
     main_frame.pack(fill=tk.BOTH, expand=True)
 
@@ -172,7 +184,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
     canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
     scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
 
-    # Disk Cards
     for disk in disks:
         card = tk.Frame(scroll_content, bg="#1e293b", bd=0, padx=16, pady=14, relief=tk.FLAT)
         card.pack(fill=tk.X, expand=True, pady=8)
@@ -189,7 +200,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
             bg="#1e293b"
         ).pack(side=tk.LEFT)
 
-        # Status badge
         badge_bg = "#ef4444" if disk.percent >= 90 else ("#f59e0b" if disk.percent >= 75 else "#10b981")
         badge_text = "KRİTİK" if disk.percent >= 90 else ("UYARI" if disk.percent >= 75 else "NORMAL")
         badge = tk.Label(
@@ -203,7 +213,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
         )
         badge.pack(side=tk.RIGHT)
 
-        # Model & Info Row
         info_row = tk.Frame(card, bg="#1e293b")
         info_row.pack(fill=tk.X, pady=(4, 8))
         meta_text = f"Model: {disk.model}  •  Medya: {disk.media_type}  •  FS: {disk.fstype}"
@@ -215,7 +224,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
             bg="#1e293b"
         ).pack(side=tk.LEFT)
 
-        # Visual Progress Bar
         bar_canvas = tk.Canvas(card, height=14, bg="#334155", highlightthickness=0)
         bar_canvas.pack(fill=tk.X, pady=4)
 
@@ -228,7 +236,6 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
 
         card.bind("<Configure>", lambda e, c=bar_canvas, p=disk.percent, col=badge_bg: draw_bar(c, p, col))
 
-        # Bottom details row
         bot_row = tk.Frame(card, bg="#1e293b")
         bot_row.pack(fill=tk.X, pady=(4, 0))
 
@@ -252,19 +259,10 @@ def show_native_gui(disks: List[DiskInfo]) -> None:
 
 
 def render_gui_or_plot(disks: List[DiskInfo], save_path: Optional[str] = None) -> None:
-    """Render Matplotlib if available, otherwise launch native Tkinter GUI."""
-    if save_path or not show_native_gui_available():
-        if plot_matplotlib(disks, save_path=save_path):
-            return
+    """Launch best available graphical interface."""
+    if save_path:
+        plot_matplotlib(disks, save_path=save_path)
+        return
 
-    # Fallback to Tkinter GUI
-    show_native_gui(disks)
-
-
-def show_native_gui_available() -> bool:
-    """Check if graphical display is available."""
-    try:
-        import tkinter
-        return True
-    except ImportError:
-        return False
+    # Start modern interactive Web GUI Dashboard (reliable, live auto-refresh, cross-platform)
+    start_web_gui()

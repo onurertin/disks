@@ -11,6 +11,7 @@ from diks.collector import DiskInfo, DiskCollector, format_bytes, get_disks
 from diks.terminal import render_terminal, make_bar
 from diks.html_report import generate_html_report
 from diks.cli import parse_args
+from diks.web_gui import find_free_port, get_web_dashboard_html
 
 
 class TestDiskCollector(unittest.TestCase):
@@ -122,10 +123,26 @@ class TestHTMLReport(unittest.TestCase):
                 os.remove(tmp_path)
 
 
+class TestWebGUI(unittest.TestCase):
+    def test_find_free_port(self):
+        port = find_free_port(55000)
+        self.assertIsInstance(port, int)
+        self.assertGreaterEqual(port, 55000)
+
+    def test_get_web_dashboard_html(self):
+        html_content = get_web_dashboard_html()
+        self.assertIn("DIKS Canlı Depolama Monitörü", html_content)
+        self.assertIn("/api/disks", html_content)
+
+
 class TestCLIArgs(unittest.TestCase):
     def test_parse_args(self):
         args = parse_args(["--json"])
         self.assertTrue(args.json)
+
+        args = parse_args(["--gui", "--port", "54322"])
+        self.assertTrue(args.gui)
+        self.assertEqual(args.port, 54322)
 
         args = parse_args(["--watch", "-i", "3.5"])
         self.assertTrue(args.watch)

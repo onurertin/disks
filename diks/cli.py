@@ -12,6 +12,7 @@ from .collector import DiskCollector, get_disks
 from .terminal import render_terminal, watch_terminal
 from .html_report import generate_html_report
 from .plotter import render_gui_or_plot, plot_matplotlib, show_native_gui
+from .web_gui import start_web_gui
 
 
 def parse_args(args=None):
@@ -23,7 +24,7 @@ def parse_args(args=None):
 Kullanım Örnekleri:
   diks                      # Zengin terminal tablosunu gösterir
   diks --watch              # Canlı terminal izleme modunu başlatır
-  diks --gui                # Modern koyu temalı görsel pencereyi açar
+  diks --gui                # Modern canlı web & grafik dashboardunu başlatır
   diks --html rapor.html    # İnteraktif HTML analiz raporu üretir
   diks --json               # JSON formatında çıktı verir
   diks --all                # Sistem/Sanal tüm bölüntüleri listeler
@@ -41,9 +42,10 @@ Kullanım Örnekleri:
         help="Sadece terminal tablosunu gösterir (varsayılan)."
     )
     parser.add_argument(
-        "-g", "--gui",
+        "-g", "--gui", "--web",
+        dest="gui",
         action="store_true",
-        help="Grafiksel kullanıcı arayüzünü (GUI) açar."
+        help="Modern canlı web & görsel arayüzü (GUI) tarayıcıda açar."
     )
     parser.add_argument(
         "-p", "--plot",
@@ -60,6 +62,12 @@ Kullanım Örnekleri:
         type=float,
         default=2.0,
         help="Canlı izleme yenileme aralığı (saniye, varsayılan: 2.0)."
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=None,
+        help="Web GUI sunucu portu (varsayılan: 54321 veya boş ilk port)."
     )
     parser.add_argument(
         "-j", "--json",
@@ -95,6 +103,10 @@ def main(args=None):
         watch_terminal(interval=parsed.interval, include_all=parsed.all)
         return 0
 
+    if parsed.gui:
+        start_web_gui(include_all=parsed.all, port=parsed.port)
+        return 0
+
     disks = get_disks(include_all=parsed.all)
 
     if parsed.json:
@@ -116,14 +128,10 @@ def main(args=None):
             return 1
         return 0
 
-    if parsed.gui:
-        render_gui_or_plot(disks)
-        return 0
-
     if parsed.plot:
         if not plot_matplotlib(disks):
-            print("Matplotlib bulunamadı, yerel GUI açılıyor...")
-            render_gui_or_plot(disks)
+            print("Matplotlib bulunamadı, Web GUI başlatılıyor...")
+            start_web_gui(include_all=parsed.all, port=parsed.port)
         return 0
 
     # Default action: render beautiful terminal output
