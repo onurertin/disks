@@ -1,0 +1,5 @@
+# Core diks runs with 0 external dependencies (Standard Library Only).
+# For optional enhanced features (hardware I/O counters and matplotlib charts):
+psutil>=5.9.0
+matplotlib>=3.6.0
+wmi>=1.5.1; platform_system == "Windows"

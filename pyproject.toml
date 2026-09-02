@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diks"
+version = "2.0.0"
+authors = [
+  { name = "Onur Ertin", email = "onurertin@gmail.com" },
+]
+description = "Modern, cross-platform disk monitoring, visualization, and storage analysis tool."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Hardware",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Systems Administration",
+]
+keywords = ["disk", "storage", "monitor", "visualization", "tui", "cross-platform", "hardware"]
+
+dependencies = []
+
+[project.optional-dependencies]
+full = [
+    "psutil>=5.9.0",
+    "matplotlib>=3.6.0",
+]
+windows = [
+    "wmi; platform_system=='Windows'",
+    "psutil>=5.9.0",
+]
+
+[project.scripts]
+diks = "diks.cli:main"
+
+[project.urls]
+"Homepage" = "https://github.com/onurertin/diks"
+"Bug Tracker" = "https://github.com/onurertin/diks/issues"
